@@ -1,0 +1,11 @@
+
+<h1>投稿の削除確認</h1>
+
+<p>「{{ post.content }}」を本当に削除しますか？</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">はい、削除します</button>
+</form>
+
+<a href="{% url 'post_detail' post.pk %}">いいえ、キャンセルします</a>

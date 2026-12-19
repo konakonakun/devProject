@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投稿一覧 - SNS演習</title>
+</head>
+<body>
+    <h1>投稿一覧</h1>
+
+    <form method="get" action="{% url 'sns:post_list' %}">
+        <input type="text" name="q" value="{{ keyword }}" placeholder="キーワード検索">
+        <button type="submit">検索</button>
+    </form>
+
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{% url 'sns:post_detail' post.pk %}">{{ post }}</a>
+                <span>[{{ post.status_badge }}]</span>
+            </li>
+        {% empty %}
+            <li>投稿はありません。</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

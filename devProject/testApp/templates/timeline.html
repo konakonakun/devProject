@@ -1,0 +1,36 @@
+
+{% extends 'sns/base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">投稿一覧</h1>
+
+<form method="GET" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control"
+               placeholder="投稿を検索..."
+               value="{{ query }}">
+        <button type="submit" class="btn btn-primary">
+            検索
+        </button>
+    </div>
+</form>
+
+{% if query %}
+<h5>「{{ query }}」の検索結果</h5>
+{% endif %}
+
+{% for post in posts %}
+<div class="card mb-3">
+    <div class="card-body">
+        <p class="card-text">{{ post.content|linebreaksbr }}</p>
+        <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary">
+            続きを読む
+        </a>
+    </div>
+</div>
+{% empty %}
+<p>該当する投稿はありませんでした。</p>
+{% endfor %}
+
+{% endblock content %}

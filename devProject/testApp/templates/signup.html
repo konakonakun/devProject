@@ -1,0 +1,20 @@
+
+{% extends 'sns/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title mb-4">ユーザー登録</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">登録</button>
+        </form>
+
+        <a href="{% url 'login' %}" class="btn btn-outline-secondary mt-3">
+            ログインはこちら
+        </a>
+    </div>
+</div>
+{% endblock content %}

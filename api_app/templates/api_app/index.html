@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>3つのAPIアプリ</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        img {
+            max-width: 300px;
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>3つのAPIを使ったアプリ</h1>
+
+<div class="card">
+    <h2>① 天気情報（Open-Meteo）</h2>
+    <form method="get">
+        <select name="city">
+            <option value="Kanazawa">金沢</option>
+            <option value="Tokyo">東京</option>
+            <option value="Osaka">大阪</option>
+            <option value="Sapporo">札幌</option>
+            <option value="Naha">那覇</option>
+        </select>
+        <button type="submit" name="weather" value="1">天気を調べる</button>
+    </form>
+
+    {% if weather %}
+        <h3>{{ weather.city }}の現在の天気</h3>
+        <p>気温：{{ weather.temperature }} ℃</p>
+        <p>風速：{{ weather.windspeed }} m/s</p>
+    {% endif %}
+    {% if weather_error %}
+        <p>{{ weather_error }}</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>② ポケモン検索（PokeAPI）</h2>
+    <form method="get">
+        <input type="text" name="pokemon" placeholder="pikachu">
+        <button type="submit" name="pokemon_search" value="1">検索</button>
+    </form>
+
+    {% if pokemon %}
+        <h3>{{ pokemon.name }}</h3>
+        <p>タイプ：{{ pokemon.types|join:", " }}</p>
+        {% if pokemon.image %}
+            <img src="{{ pokemon.image }}" alt="ポケモンの画像">
+        {% endif %}
+    {% endif %}
+    {% if pokemon_error %}
+        <p>{{ pokemon_error }}</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>③ 犬の画像検索（Dog API）</h2>
+    <form method="get">
+        <button type="submit" name="dog_search" value="1">
+            犬の画像を表示
+        </button>
+    </form>
+
+    {% if dog %}
+        <h3>ランダムな犬の画像</h3>
+        <img src="{{ dog.image }}" alt="犬の画像">
+    {% endif %}
+    {% if dog_error %}
+        <p>{{ dog_error }}</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
